@@ -16,4 +16,8 @@ Keep every nuclear 1-RDM and basis separately, evaluate each number-density marg
 
 ## Minimum handoff fixture
 
+Use the [common integration roadmap](https://github.com/ecbrown/QTAIM/blob/qtaim/QC_INTEGRATION_ROADMAP.md)
+for the WFX and direct C17 routes. Each route must reproduce the same selected electronic density and preserve its
+association with the separate nuclear data for that state.
+
 Use the documented H2 model at 0.74 bohr, `basis='STO-3G'`, `quantum_nuc=[1]`, and `nuc_basis='2s1p'` (the one-quantum-proton setup shown in `pyscf/neo/qc/qnuc.py`). Export the electronic WFX for an explicitly selected `QC_FCI_NEO` root and keep its `n1` proton marginal separately. Record solver/root/energy, electron and proton traces, mass and basis provenance, and the WFX hash. Check the proton marginal's grid probes against direct contraction of the native nuclear 1-RDM with its basis; check its integrated count and first moment against overlap and nuclear position-operator contractions. Check the integrated `Gamma_MC` against `N_e + sum_n (m_e/m_n) N_n`. A later isotope fixture should use an explicit isotope label such as `H+` and verify its distinct mass and basis metadata.
