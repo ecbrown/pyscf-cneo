@@ -157,6 +157,11 @@ add_subdirectory(ri)
 add_subdirectory(pbc)
 add_subdirectory(agf2)
 
+option(ENABLE_AIM "Build optional libaim 0.0.1 direct C17 bridge" OFF)
+if(ENABLE_AIM)
+  add_subdirectory(aim)
+endif()
+
 option(ENABLE_SMD "Compiling SMD Fortran code" OFF)
 if(ENABLE_SMD)
   add_subdirectory(solvent)
