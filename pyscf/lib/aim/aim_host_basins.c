@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 Eric Brown */
 /*
  * aim_host_basins.c -- host adapter over the public libaim 0.0.1 API.
  *
